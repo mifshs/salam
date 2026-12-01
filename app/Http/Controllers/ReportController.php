@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Report;
 use App\Models\Status;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 use Illuminate\Support\Facades\Auth;
@@ -44,18 +45,21 @@ class ReportController extends Controller
         return redirect()->back();
     }
 
-    public function store(Request $request)
+
+    public function store(Request $request): RedirectResponse
     {
         $data = $request->validate([
-            'number' => 'string',
-            'description' => 'string',
+            'number' => ['required', 'string', 'max:255'],
+            'description' => ['required', 'string'],
         ]);
 
-        $data['user_id'] = Auth::user()->id;
-        $data['status_id'] = Status::first()?->id ?? 1;
-
-        Report::create($data);
-        return redirect()->route('reports.index');
+        Report::create([
+            'number' => $request->number,
+            'description' => $request->description,
+            'user_id' => Auth::user()->id,
+            'status_id' => 1,
+        ]);
+        return redirect()->route('dashboard')->with('info', 'Заявление отправлено');
     }
 
     public function showCreate(): View
@@ -77,8 +81,8 @@ class ReportController extends Controller
     public function update(Request $request, Report $report)
     {
         $data = $request -> validate([
-            'number' => 'string',
-            'description' => 'string',
+            'number' => ['required', 'string', 'max:255'],
+            'description' => ['required', 'string'],
         ]);
 
         if (Auth::user()->id === $report->user_id)

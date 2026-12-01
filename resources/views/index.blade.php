@@ -6,7 +6,7 @@
         <div class="card">
             <h2>{{ $report->number }}</h2>
             <p>{{ $report->description }}</p>
-            <p>{{ \Carbon\Carbon::parse($report->created_at)->translatedFormat('j F Y h:i'); }}</p>
+            <p>{{\Carbon\Carbon::parse($report->created_at)->translatedFormat('j F Y h:i');}}</p>
             <p>{{ $report->status->name }}</p>
             <x-status :type="$report->status->id">
                 {{$report->status->name}}

@@ -19,5 +19,9 @@
     },
     "optionalDependencies": {
         "@laravel/multiplex": "^0.4.1"
+    },
+    "dependencies": {
+        "@alpinejs/mask": "^3.17.6",
+        "flowbite": "^4.0.2"
     }
 }
