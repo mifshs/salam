@@ -30,12 +30,12 @@
             </div>
             
             <div class="flex gap-4 mt-4">
-                <a href="{{ route('reports.edit', $report->id) }}" class="px-3 py-1 bg-blue-500 rounded hover:text-white focus:bg-blue-800">Редактировать</a>
+                <a href="{{ route('reports.edit', $report->id) }}" class="sm:px-3 sm:py-1 sm:text-[15px] bg-blue-500 rounded hover:text-white focus:bg-blue-800 text-[10px] px-1 py-2">Редактировать</a>
 
                 <form method="POST" action="{{ route('reports.destroy', $report->id) }}">
                     @csrf
                     @method('DELETE')
-                    <input type="submit" value="Удалить" class="px-3 py-1 bg-blue-500 rounded hover:text-white focus:bg-blue-800">
+                    <input type="submit" value="Удалить" class="sm:px-3 sm:py-1 sm:text-[15px] bg-blue-500 rounded hover:text-white focus:bg-blue-800 text-[10px] px-1 py-2">
                 </form>
             </div>
         </div>
